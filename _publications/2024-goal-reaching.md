@@ -1,5 +1,6 @@
 ---
 title: "Goal-Reaching Policy Learning from Non-Expert Observations via Effective Subgoal Guidance"
+news_title: "EGR-PO"
 collection: publications
 category: conferences
 permalink: /publication/2024-goal-reaching

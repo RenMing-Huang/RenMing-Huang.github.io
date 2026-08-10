@@ -1,5 +1,6 @@
 ---
 title: "Diffusion Models as Optimizers for Efficient Planning in Offline RL"
+news_title: "Diffusion Planner"
 collection: publications
 category: conferences
 permalink: /publication/2024-diffusion-planner

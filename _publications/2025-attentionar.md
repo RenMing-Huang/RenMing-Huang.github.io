@@ -1,5 +1,6 @@
 ---
 title: "AttentionAR: AR Adaptation and Warning for Real-World Safety via Attention Modeling and MLLM Reasoning"
+news_title: "AttentionAR"
 collection: publications
 category: conferences
 permalink: /publication/2025-attentionar

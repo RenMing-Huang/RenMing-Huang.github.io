@@ -1,5 +1,6 @@
 ---
 title: "Any House Any Task: Scalable Long-Horizon Planning for Abstract Human Tasks"
+news_title: "AHAT"
 collection: publications
 category: preprints
 permalink: /publication/2026-any-house-any-task

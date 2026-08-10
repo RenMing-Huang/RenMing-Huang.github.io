@@ -61,18 +61,25 @@
         {% if post.collection == 'publications' %}
           <p class="pub-venue">
             <em>{{ post.venue }}</em>
-            {% if post.venue_short %}<span class="venue-badge">{{ post.venue_short }}</span>{% endif %}
-            {% if post.arxiv %}
-              <a class="badge-arxiv pub-inline-badge" href="https://arxiv.org/abs/{{ post.arxiv }}" target="_blank" rel="noopener"><i class="fas fa-file-alt"></i> arXiv</a>
-            {% endif %}
-            {% if post.paperurl %}
-              <a class="badge-paper pub-inline-badge" href="{{ post.paperurl }}" target="_blank" rel="noopener"><i class="fas fa-file-pdf"></i> Paper</a>
-            {% endif %}
-            {% if post.github %}
-              <a class="badge-github pub-inline-badge" href="{{ post.github }}" target="_blank" rel="noopener"><i class="fab fa-github"></i> Code</a>
-            {% endif %}
-            {% if post.video %}
-              <a class="badge-video pub-inline-badge" href="{{ post.video }}" target="_blank" rel="noopener"><i class="fas fa-play-circle"></i> Video</a>
+            {% if post.venue_short or post.arxiv or post.paperurl or post.projecturl or post.github or post.video %}
+              <span class="pub-venue__actions">
+                {% if post.venue_short %}<span class="venue-badge">{{ post.venue_short }}</span>{% endif %}
+                {% if post.arxiv %}
+                  <a class="badge-arxiv pub-inline-badge" href="https://arxiv.org/abs/{{ post.arxiv }}" target="_blank" rel="noopener"><i class="fas fa-file-alt"></i> arXiv</a>
+                {% endif %}
+                {% if post.paperurl %}
+                  <a class="badge-paper pub-inline-badge" href="{{ post.paperurl }}" target="_blank" rel="noopener"><i class="fas fa-file-pdf"></i> Paper</a>
+                {% endif %}
+                {% if post.projecturl %}
+                  <a class="badge-project pub-inline-badge" href="{{ post.projecturl }}" target="_blank" rel="noopener"><i class="fas fa-external-link-alt"></i> Project</a>
+                {% endif %}
+                {% if post.github %}
+                  <a class="badge-github pub-inline-badge" href="{{ post.github }}" target="_blank" rel="noopener"><i class="fab fa-github"></i> Code</a>
+                {% endif %}
+                {% if post.video %}
+                  <a class="badge-video pub-inline-badge" href="{{ post.video }}" target="_blank" rel="noopener"><i class="fas fa-play-circle"></i> Video</a>
+                {% endif %}
+              </span>
             {% endif %}
             {% if post.excerpt %}<span class="archive__item-excerpt" itemprop="description"> — {{ post.excerpt }}</span>{% endif %}
           </p>

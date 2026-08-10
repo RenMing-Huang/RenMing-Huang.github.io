@@ -1,5 +1,6 @@
 ---
 title: "Mimic Intent, Not Just Trajectories"
+news_title: "MINT"
 collection: publications
 category: conferences
 permalink: /publication/2026-mimic-intent
