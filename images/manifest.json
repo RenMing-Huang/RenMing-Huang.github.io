@@ -6,7 +6,7 @@ permalink: /images/manifest.json
 	"name": {{ site.title | jsonify }},
 	"short_name": {{ site.name | jsonify }},
 	"description": {{ site.description | jsonify }},
-	"start_url": "{{ site.baseurl | default: '/' }}",
+	"start_url": "{{ '/' | relative_url }}",
 	"lang": {{ site.locale | default: "en" | jsonify }},
 	"icons": [
 		{

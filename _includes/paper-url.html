@@ -1,0 +1,7 @@
+{%- if include.paper.paperurl -%}
+  {{ include.paper.paperurl | escape }}
+{%- elsif include.paper.arxiv -%}
+  https://arxiv.org/abs/{{ include.paper.arxiv }}
+{%- else -%}
+  {{ include.paper.url | relative_url }}
+{%- endif -%}

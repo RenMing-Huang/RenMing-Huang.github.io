@@ -1,4 +1,6 @@
 ---
+redirect_to: /
+sitemap: false
 layout: archive
 title: "CV"
 permalink: /cv/

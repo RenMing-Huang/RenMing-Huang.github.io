@@ -1,0 +1,13 @@
+<li class="grid">
+  <time datetime="{{ include.paper.date | date: '%Y-%m-%d' }}">{{ include.paper.date | date: '%b %Y' }}</time>
+  <span>
+    <a href="{% include paper-url.html paper=include.paper %}" translate="no" title="{{ include.paper.title | escape }}">{{ include.paper.news_title | default: include.paper.title | escape }}</a>
+    {% if include.paper.category == 'preprints' %}
+      is now on <span translate="no">arXiv</span>.
+    {% elsif include.paper.category == 'conferences' %}
+      was accepted at <strong translate="no">{{ include.paper.venue_short }}</strong>.
+    {% else %}
+      appeared in <strong>{{ include.paper.venue_short | default: include.paper.venue }}</strong>.
+    {% endif %}
+  </span>
+</li>

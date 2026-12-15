@@ -11,6 +11,9 @@ venue_short: "NeurIPS 2026"
 arxiv: "2606.15654"
 projecturl: "https://po-pddl.github.io/"
 featured: true
-excerpt: "A demonstration-driven framework that learns symbolic POMDP models from real-robot videos for robust belief-space planning under perception and execution uncertainty."
+excerpt: "PO-PDDL learns symbolic models from robot videos to plan under uncertainty about what the robot sees and how its actions will unfold."
 poster: "/images/poster/pub-po-pddl.png"
+poster_width: 3116
+poster_height: 1920
+thumbnail: "/images/thumbs/pub-po-pddl.webp"
 ---

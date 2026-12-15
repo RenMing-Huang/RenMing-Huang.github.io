@@ -1,8 +1,9 @@
-<div class="masthead">
-  <div class="masthead__inner-wrap">
-    <div class="masthead__bar">
-      <a class="site-title" href="{{ '/' | relative_url }}">{{ site.title }}</a>
-      <span>Robotics / Reinforcement Learning</span>
-    </div>
-  </div>
-</div>
+<header class="frame masthead">
+  <a class="identity" href="{{ '/' | relative_url }}" aria-label="{{ site.name }} home">
+    {% include mark.svg %}
+  </a>
+  <nav aria-label="Primary">
+    <a href="{{ '/' | relative_url }}"{% if page.url == '/' %} aria-current="page"{% endif %}>About</a>
+    <a href="{{ '/publications/' | relative_url }}"{% if page.url == '/publications/' %} aria-current="page"{% elsif page.collection == 'publications' %} aria-current="location"{% endif %}>Publications</a>
+  </nav>
+</header>

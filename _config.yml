@@ -74,12 +74,12 @@ author:
 
 # Publication Category
 publication_category:
+  preprints:
+    title: 'Preprints'
   manuscripts:
     title: 'Journal Articles'
   conferences:
     title: 'Conference Papers'
-  preprints:
-    title: 'Preprints'
 
 # Site Settings
 teaser                   :
@@ -129,9 +129,15 @@ exclude:
   - .github
   - .jekyll-assets-cache
   - .sass-cache
-  - assets/js/_main.js
-  - assets/js/plugins
-  - assets/js/vendor
+  - assets/js
+  - assets/css/academicons.css
+  - assets/css/academicons.min.css
+  - assets/css/collapse.css
+  - assets/fonts/academicons.*
+  - assets/webfonts
+  - scripts
+  - markdown_generator
+  - docker-compose.yaml
   - CHANGELOG
   - Capfile
   - config
@@ -194,8 +200,8 @@ defaults:
       path: ""
       type: publications
     values:
-      layout: single
-      author_profile: true
+      layout: publication
+      author_profile: false
       share: false
       comments: false
   - scope:

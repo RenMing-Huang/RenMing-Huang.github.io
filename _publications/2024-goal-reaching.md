@@ -4,12 +4,15 @@ news_title: "EGR-PO"
 collection: publications
 category: conferences
 permalink: /publication/2024-goal-reaching
-authors: "Renming Huang, Shenyu Liu, Yuying Pei, Peng Wang, Guansong Wang, Yang Yang, Heng Shen"
+authors: "Renming Huang, Shaochong Liu, Yunqiang Pei, Peng Wang, Guoqing Wang, Yang Yang, Hengtao Shen"
 date: 2024-11-01
 venue: "Conference on Robot Learning"
 venue_short: "CoRL 2024"
 arxiv: "2409.03996"
 featured: true
-excerpt: "We propose a subgoal-guided imitation learning framework that enables goal-reaching policy learning from non-expert, suboptimal observations without requiring expert demonstrations."
+excerpt: "Intermediate goals help an agent learn to reach a target from observations of non-expert behavior."
 poster: "/images/poster/pub-egrpo.png"
+poster_width: 1411
+poster_height: 1150
+thumbnail: "/images/thumbs/pub-egrpo.webp"
 ---

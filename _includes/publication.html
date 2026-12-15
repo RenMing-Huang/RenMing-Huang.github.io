@@ -1,0 +1,49 @@
+{% assign pub = include.paper %}
+{% capture paper_url %}{% include paper-url.html paper=pub %}{% endcapture %}
+<article class="paper{% if include.detail %} detail{% else %} grid{% endif %}" itemscope itemtype="https://schema.org/ScholarlyArticle">
+  {% unless include.detail %}
+    {% if pub.poster %}
+      <a class="thumbnail" href="{{ pub.url | relative_url }}" aria-label="View figures and details for {{ pub.news_title | default: pub.title | escape }}">
+        <picture>
+          {% if pub.thumbnail_wide %}<source media="(max-width: 560px)" srcset="{{ pub.thumbnail_wide | relative_url }}">{% endif %}
+          <img src="{{ pub.thumbnail | default: pub.poster | relative_url }}" width="190" height="125" alt="" loading="lazy">
+        </picture>
+      </a>
+    {% endif %}
+  {% endunless %}
+  <div class="paper-info">
+    {% if include.detail %}
+      <h1 itemprop="headline">{{ pub.title | escape }}</h1>
+    {% else %}
+      <h3 itemprop="headline"><a href="{{ paper_url }}">{{ pub.title | escape }}</a></h3>
+    {% endif %}
+    <p class="authors">
+      {% assign author_list = pub.authors | split: ", " %}
+      {% for author in author_list -%}
+        <span itemprop="author"{% if author == site.author.name %} class="me"{% endif %}>{{ author | escape }}</span>{% unless forloop.last %}, {% endunless %}
+      {%- endfor %}
+    </p>
+    {% if include.detail %}
+      {% if pub.equal_contributors or pub.corresponding_author %}
+        <p class="author-notes">
+          {% if pub.equal_contributors %}{{ pub.equal_contributors | array_to_sentence_string }} contributed equally.{% endif %}
+          {% if pub.corresponding_author %}{{ pub.corresponding_author }} is the corresponding author.{% endif %}
+        </p>
+      {% endif %}
+    {% endif %}
+    <div class="resources">
+      <span class="venue" translate="no" title="{{ pub.venue | escape }}">{{ pub.venue_short | default: pub.venue }}</span>
+      {% if pub.arxiv %}<a href="https://arxiv.org/abs/{{ pub.arxiv }}" translate="no">arXiv{% include icon.html name="external" %}</a>{% endif %}
+      {% if pub.paperurl %}<a href="{{ pub.paperurl | escape }}">Paper{% include icon.html name="external" %}</a>{% endif %}
+      {% if pub.projecturl %}<a href="{{ pub.projecturl | escape }}">Project{% include icon.html name="external" %}</a>{% endif %}
+      {% if pub.github %}<a href="{{ pub.github | escape }}">Code{% include icon.html name="external" %}</a>{% endif %}
+      {% if pub.video %}<a href="{{ pub.video | escape }}">Video{% include icon.html name="external" %}</a>{% endif %}
+    </div>
+    {% if pub.excerpt and pub.excerpt != empty %}<p class="summary" itemprop="description">{{ pub.excerpt | strip_html | strip }}</p>{% endif %}
+  </div>
+  {% if include.detail and pub.poster %}
+    <a href="{{ pub.poster | relative_url }}" class="full-figure">
+      <img itemprop="image"{% if pub.poster_width and pub.poster_height %} width="{{ pub.poster_width }}" height="{{ pub.poster_height }}"{% endif %} src="{{ pub.poster | relative_url }}" alt="{{ pub.poster_alt | default: pub.title | escape }}">
+    </a>
+  {% endif %}
+</article>
